@@ -19,6 +19,7 @@ import com.example.mapsgldemo.docExamples.CustomTempsFillActivity
 import com.example.mapsgldemo.docExamples.CustomWindParticlesActivity
 import com.example.mapsgldemo.docExamples.DayNightOverlayActivity
 import com.example.mapsgldemo.docExamples.FilterAlertsActivity
+import com.example.mapsgldemo.docExamples.ForecastModelCompareActivity
 import com.example.mapsgldemo.docExamples.FrostFreezeLayerActivity
 import com.example.mapsgldemo.docExamples.LayerOrderingActivity
 import com.example.mapsgldemo.docExamples.ParticleDrawRangeActivity
@@ -53,8 +54,7 @@ class DocsExampleSection(
  * https://www.xweather.com/docs/mapsgl/examples.
  *
  * MapLibre, Google Maps, Leaflet and the globe samples are other map libraries. The runtime mask
- * toggle needs `setMask`, which this SDK does not have. Forecast-model temperatures need the 1.9
- * layer codes.
+ * toggle needs `setMask`, which this SDK does not have.
  */
 object DocsExamplesCatalog {
 
@@ -108,6 +108,13 @@ object DocsExamplesCatalog {
                     AdjustDrawRangeActivity::class.java,
                     R.drawable.example_adjust_draw_range,
                     "Temperatures drawn only between the minimum and maximum sliders",
+                ),
+                DocsExample(
+                    "Compare forecast model temperatures",
+                    "Switch forecast models on and off to compare their temperatures.",
+                    ForecastModelCompareActivity::class.java,
+                    R.drawable.example_forecast_model_layer,
+                    "Forecast temperatures from several models over the United States",
                 ),
                 DocsExample(
                     "Create a freeze layer",

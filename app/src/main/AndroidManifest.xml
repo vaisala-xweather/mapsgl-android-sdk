@@ -303,6 +303,12 @@
             android:label="Adding a day/night overlay"
             android:parentActivityName=".DocsExamplesMenuActivity" />
         <activity
+            android:name=".docExamples.ForecastModelCompareActivity"
+            android:configChanges="orientation|screenSize"
+            android:exported="false"
+            android:label="Compare forecast model temperatures"
+            android:parentActivityName=".DocsExamplesMenuActivity" />
+        <activity
             android:name=".docExamples.LayerOrderingActivity"
             android:configChanges="orientation|screenSize"
             android:exported="false"
