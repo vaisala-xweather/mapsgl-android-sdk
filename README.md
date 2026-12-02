@@ -5,9 +5,9 @@ Xweather MapsGL SDK Demo App
 The Xweather MapsGL SDK for Android allows a developer to quickly and easily add weather content and functionality to their Android applications. It utilizes the Xweather API backend for data loading and is built on top of an object mapping system that efficiently loads requested weather content into third-party Android applications, greatly reducing the amount of code and development needed on the developer end.
 
 ## Features
--Visualizing real-time weather and geospatial data
--High-performance layer rendering with OpenGLES
--Customizable presentation and styling of weather and geospatial information client-side
+- Visualizing real-time weather and geospatial data
+- High-performance layer rendering with OpenGL ES
+- Customizable presentation and styling of weather and geospatial information client-side
 
 ## Getting Started
 
@@ -42,11 +42,13 @@ Once you have your Mapbox Maps API account and Xweather client id / client secre
 
 In **strings.xml**:
 
-    <string name="mapbox_access_token">mapbox_secret_token</string>
-	<string name="xweather_client_id">your_xweather_client_id</string>    
-	<string name="xweather_client_secret">your_xweather_client_secret</string>
+    <string name="mapbox_access_token">your_mapbox_access_token_here</string>
+    <string name="xweather_client_id">your_xweather_client_id_here</string>
+    <string name="xweather_client_secret">your_xweather_client_secret_here</string>
 
 You are now set to run the demo application.
+
+The demo compiles against the MapsGL 1.9.0 AAR shipped in [`delivery/jitpack`](delivery/jitpack), so it needs no MapsGL dependency from JitPack. To build it against a MapsGL SDK source checkout instead, set `useLocalMapsglSdk=true` and `mapsglSdkDir` (the path to its `mapsglmaps` module) in `gradle.properties`.
 
 ### To add the MapsGL SDK to your own application:
 
@@ -93,6 +95,8 @@ In the app-level **build.gradle**:
     dependencies {
         implementation "com.github.vaisala-xweather:mapsgl-android-sdk:v1.9.0"
     }
+
+JitPack serves a version once its release tag is published. To use the AAR file directly instead, see [Using the AAR directly](delivery/jitpack/README.md#using-the-aar-directly).
 
 #### Upgrading from 1.6.1 or earlier — remove `java-vector-tile`
 
@@ -145,7 +149,9 @@ Create the account, wait until the map view has been laid out, then create a `Ma
 
 ## Reference Links
 
-[MapsGL Android SDK](https://www.xweather.com/docs/mapsgl-android-sdk/)
+- [MapsGL Android SDK documentation](https://www.xweather.com/docs/mapsgl-android-sdk/)
+- [Examples](https://www.xweather.com/docs/mapsgl-android-sdk/examples)
+- [Changelog](https://www.xweather.com/docs/mapsgl-android-sdk/changelog), also in [changelog.md](changelog.md)
 
 ## Worked Examples
 
@@ -184,9 +190,9 @@ what changes between the two SDKs:
   the alerts layer, switched at runtime, and the data inspector confirming what survived it
   (**Documentation Examples → Filter weather alerts by category**)
 
-Documentation Examples also includes screens for adding custom GeoJSON, raster, and vector-tile layers, changing map units, changing the timeline range, and customizing alert polygon styles.
+Documentation Examples also includes screens for the 1.9.0 features — [controlling layer ordering](https://www.xweather.com/docs/mapsgl-android-sdk/examples/layer-ordering), [adding a day/night overlay](https://www.xweather.com/docs/mapsgl-android-sdk/examples/day-night-overlay), and [comparing forecast model temperatures](https://www.xweather.com/docs/mapsgl-android-sdk/examples/forecast-model-layer) — and for adding custom GeoJSON, raster, and vector-tile layers, changing map units, changing the timeline range, and customizing alert polygon styles.
 
-The launcher lists **All Map Layers**, **Sorted Map Layers**, **Documentation Examples**, **Data-query layers**, **Local Weather**, and **Stencil masks**.
+The launcher lists **All Map Layers**, **Sorted Map Layers**, **Documentation Examples**, **More Examples**, **Data-query layers**, **Local Weather**, and **Stencil masks**.
 
 
 
