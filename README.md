@@ -5,9 +5,20 @@ Xweather MapsGL SDK Demo App
 The Xweather MapsGL SDK for Android allows a developer to quickly and easily add weather content and functionality to their Android applications. It utilizes the Xweather API backend for data loading and is built on top of an object mapping system that efficiently loads requested weather content into third-party Android applications, greatly reducing the amount of code and development needed on the developer end.
 
 ## Features
--Visualizing real-time weather and geospatial data
--High-performance layer rendering with OpenGLES
--Customizable presentation and styling of weather and geospatial information client-side
+- Visualizing real-time weather and geospatial data
+- High-performance layer rendering with OpenGL ES
+- Customizable presentation and styling of weather and geospatial information client-side
+
+## What's new in 1.9.0
+
+| | |
+|:---:|:---:|
+| ![HRDPS forecast model temperatures over Canada, drawn only inside the model's grid](docs/images/release-1.9.0-forecast-models.jpg) | ![Data inspector over Arizona showing radar with a Light Rain badge, air quality with a Good badge, and temperature with a colour swatch](docs/images/release-1.9.0-data-inspector.jpg) |
+| **Forecast model layers** — `LayerCode.HRDPS_TEMPERATURES` and other models, added like any layer | **Richer data inspector** — one unit, a colour swatch, and badges and cues per reading |
+| ![48-hour precipitation total over the southwestern United States, with the data inspector reading Accumulated Precip 0.81 in](docs/images/release-1.9.0-accumulation.jpg) | ![The night side of the Earth shaded in four twilight bands over Europe, Africa and Asia](docs/images/release-1.9.0-day-night-overlay.jpg) |
+| **Accumulation and min/max layers** — `LayerCode.PRECIP_ACCUM`, `LayerCode.TEMPERATURES_MAX` and more | **Day/night overlay** — `addDayNightOverlay(opacity)` follows the timeline |
+
+See [changelog.md](changelog.md) for everything in this release.
 
 ## Getting Started
 
@@ -50,6 +61,8 @@ In **local.properties** in the project root (created by Android Studio and ignor
 The app's `build.gradle` turns these into the `mapbox_access_token`, `xweather_client_id` and `xweather_client_secret` string resources. `MAPBOX_DOWNLOADS_TOKEN` can live in `~/.gradle/gradle.properties` instead.
 
 You are now set to run the demo application.
+
+The demo uses MapsGL 1.9.0 from JitPack (`com.github.vaisala-xweather:mapsgl-android-sdk:v1.9.0`), the same dependency your own app adds below.
 
 ### To add the MapsGL SDK to your own application:
 
@@ -94,8 +107,10 @@ In **AndroidManifest.xml**:
 In the app-level **build.gradle**:
 
     dependencies {
-        implementation "com.github.vaisala-xweather:mapsgl-android-sdk:v1.8.0"
+        implementation "com.github.vaisala-xweather:mapsgl-android-sdk:v1.9.0"
     }
+
+JitPack serves a version once its release tag is published. To use the AAR file directly instead, see [Using the AAR directly](delivery/jitpack/README.md#using-the-aar-directly).
 
 #### Upgrading from 1.6.1 or earlier — remove `java-vector-tile`
 
@@ -148,7 +163,9 @@ Create the account, wait until the map view has been laid out, then create a `Ma
 
 ## Reference Links
 
-[MapsGL Android SDK](https://www.xweather.com/docs/mapsgl-android-sdk/)
+- [MapsGL Android SDK documentation](https://www.xweather.com/docs/mapsgl-android-sdk/)
+- [Examples](https://www.xweather.com/docs/mapsgl-android-sdk/examples)
+- [Changelog](https://www.xweather.com/docs/mapsgl-android-sdk/changelog), also in [changelog.md](changelog.md)
 
 ## Worked Examples
 
@@ -187,9 +204,9 @@ what changes between the two SDKs:
   the alerts layer, switched at runtime, and the data inspector confirming what survived it
   (**Documentation Examples → Filter weather alerts by category**)
 
-Documentation Examples also includes screens for adding custom GeoJSON, raster, and vector-tile layers, changing map units, changing the timeline range, and customizing alert polygon styles.
+Documentation Examples also includes screens for the 1.9.0 features — [controlling layer ordering](https://www.xweather.com/docs/mapsgl-android-sdk/examples/layer-ordering), [adding a day/night overlay](https://www.xweather.com/docs/mapsgl-android-sdk/examples/day-night-overlay), [comparing forecast model temperatures](https://www.xweather.com/docs/mapsgl-android-sdk/examples/forecast-model-layer), and [accumulating over the timeline](https://www.xweather.com/docs/mapsgl-android-sdk/examples/time-series-operations) — and for adding custom GeoJSON, raster, and vector-tile layers, changing map units, changing the timeline range, and customizing alert polygon styles.
 
-The launcher lists **All Map Layers**, **Sorted Map Layers**, **Documentation Examples**, **Data-query layers**, **Local Weather**, and **Stencil masks**.
+The launcher lists **All Map Layers**, **Sorted Map Layers**, **Documentation Examples**, **More Examples**, **Data-query layers**, **Local Weather**, and **Stencil masks**.
 
 
 
