@@ -309,6 +309,12 @@
             android:label="Compare forecast model temperatures"
             android:parentActivityName=".DocsExamplesMenuActivity" />
         <activity
+            android:name=".docExamples.TimeSeriesOperationsActivity"
+            android:configChanges="orientation|screenSize"
+            android:exported="false"
+            android:label="Accumulate over the timeline"
+            android:parentActivityName=".DocsExamplesMenuActivity" />
+        <activity
             android:name=".docExamples.LayerOrderingActivity"
             android:configChanges="orientation|screenSize"
             android:exported="false"

@@ -20,6 +20,7 @@ import com.example.mapsgldemo.docExamples.CustomWindParticlesActivity
 import com.example.mapsgldemo.docExamples.DayNightOverlayActivity
 import com.example.mapsgldemo.docExamples.FilterAlertsActivity
 import com.example.mapsgldemo.docExamples.ForecastModelCompareActivity
+import com.example.mapsgldemo.docExamples.TimeSeriesOperationsActivity
 import com.example.mapsgldemo.docExamples.FrostFreezeLayerActivity
 import com.example.mapsgldemo.docExamples.LayerOrderingActivity
 import com.example.mapsgldemo.docExamples.ParticleDrawRangeActivity
@@ -115,6 +116,13 @@ object DocsExamplesCatalog {
                     ForecastModelCompareActivity::class.java,
                     R.drawable.example_forecast_model_layer,
                     "Forecast temperatures from several models over the United States",
+                ),
+                DocsExample(
+                    "Accumulate over the timeline",
+                    "Sum or take the maximum of a layer's data across the timeline, overall or per day.",
+                    TimeSeriesOperationsActivity::class.java,
+                    R.drawable.example_time_series_operations,
+                    "Daily precipitation totals over the United States",
                 ),
                 DocsExample(
                     "Create a freeze layer",
