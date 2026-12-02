@@ -70,6 +70,19 @@ resolve transitive dependencies. Add them explicitly:
 dependencies {
     implementation files('libs/mapsglmaps.aar')
     implementation 'com.mapbox.maps:android-ndk27:11.15.3'
+
+    // The dependencies listed in jitpack-transitive-dependencies.xml:
+    implementation 'org.jetbrains.kotlinx:kotlinx-coroutines-android:1.9.0'
+    implementation 'androidx.lifecycle:lifecycle-livedata-ktx:2.9.0'
+    implementation 'androidx.lifecycle:lifecycle-viewmodel-ktx:2.9.0'
+    implementation 'androidx.constraintlayout:constraintlayout:2.0.1'
+    implementation 'androidx.compose.ui:ui-graphics:1.9.1'
+    implementation 'androidx.compose.ui:ui-unit:1.9.1'
+    implementation 'androidx.compose.ui:ui-text:1.9.1'
+    implementation 'androidx.compose.foundation:foundation-layout:1.9.1'
     implementation 'org.maplibre:earcut4j:3.0.0'
+    implementation 'androidx.core:core-ktx:1.17.0'
 }
 ```
+
+This demo app does the same in `app/build.gradle`.

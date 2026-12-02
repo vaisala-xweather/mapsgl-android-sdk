@@ -81,6 +81,19 @@
 * Mean sea-level pressure contours are drawn every 1 mb, with a bold line every 10 mb.
 * Air-quality stations use the same category colors as the legend.
 * The loading indicator no longer sticks while two layers share one source, such as temperatures and wind particles.
+* Turning a weather layer off and on again keeps its data inspector reading. The inspector had come up empty for that layer.
+* Text labels and icons draw on devices with OpenGL ES 3.0, where they had drawn nothing.
+* Sea surface temperatures read correctly. They had come out about 15 °C too cold.
+* Temperature contours use the same colors as the temperature layer. They had been one or two color bands too warm.
+* Radar draws snow, then mix, ahead of rain at the edge of each area, as MapsGL JS does.
+* Tropical storm icons show their category.
+* Accumulation layers blend between hourly totals during playback instead of stepping. `addOperationLayer` and `addAccumLayer` add the layer's legend.
+* City value labels use the MapsGL JS size and weight, so the value reads larger than the city name, and a label looks the same each time it loads.
+* An animation follows the `AnimationOptions` it is built with. One built with `repeat = false` had still repeated.
+* Lightning and other point layers no longer draw some points twice near tile edges.
+* Alerts no longer leave an area blank after a tile fails to load. A layer added while the map is still draws without moving the camera.
+* Land- and water-masked layers draw at world zoom, and a layer masked to roads or your own shapes is no longer hidden on most tiles.
+* A tile that fails to load is retried after a growing delay instead of on every frame.
 
 ## 1.8.0
 *Nov 9, 2026*
