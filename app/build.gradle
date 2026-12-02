@@ -58,13 +58,7 @@ dependencies {
     implementation 'androidx.constraintlayout:constraintlayout:2.2.1'
     implementation 'com.google.android.gms:play-services-location:21.3.0'
     implementation "com.mapbox.maps:android-ndk27:11.15.3"
-    // MapsGL 1.9.0 from JitPack. Its POM brings the SDK's own dependencies.
-    // Set useLocalMapsglSdk=true in gradle.properties to compile against an SDK source checkout.
-    if (providers.gradleProperty("useLocalMapsglSdk").map { it.toBoolean() }.getOrElse(false)) {
-        implementation project(':mapsglmaps')
-    } else {
-        implementation 'com.github.vaisala-xweather:mapsgl-android-sdk:v1.9.0'
-    }
+    implementation 'com.github.vaisala-xweather:mapsgl-android-sdk:v1.9.0'
 
     // The template ExampleUnitTest/ExampleInstrumentedTest shipped without these, so neither
     // compiled. AllActivitiesSmokeTest needs androidx.test to drive activities in-process:
