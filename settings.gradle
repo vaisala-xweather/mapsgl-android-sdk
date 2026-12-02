@@ -12,7 +12,6 @@ pluginManagement {
 
 dependencyResolutionManagement {
     repositories {
-        mavenLocal()
         google()
         mavenCentral()
         maven {
@@ -40,18 +39,4 @@ dependencyResolutionManagement {
 
 rootProject.name = "MapsGL v1.9.0"
 include ':app'
-
-// Optional. Set useLocalMapsglSdk=true and mapsglSdkDir to a mapsglmaps module to compile
-// against SDK source. Otherwise the app uses MapsGL 1.9.0 from JitPack.
-def useLocalMapsglSdk = providers.gradleProperty("useLocalMapsglSdk")
-        .map { it.toBoolean() }
-        .getOrElse(false)
-if (useLocalMapsglSdk) {
-    def mapsglSdkDir = providers.gradleProperty("mapsglSdkDir").orNull
-    if (!mapsglSdkDir) {
-        throw new GradleException("useLocalMapsglSdk=true requires mapsglSdkDir in gradle.properties, pointing at a mapsglmaps checkout.")
-    }
-    include ':mapsglmaps'
-    project(':mapsglmaps').projectDir = new File(mapsglSdkDir)
-}
 
