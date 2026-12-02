@@ -94,6 +94,7 @@
 * Alerts no longer leave an area blank after a tile fails to load. A layer added while the map is still draws without moving the camera.
 * Land- and water-masked layers draw at world zoom, and a layer masked to roads or your own shapes is no longer hidden on most tiles.
 * A tile that fails to load is retried after a growing delay instead of on every frame.
+* The SDK's whole public API is in the published AAR. Classes that no shrinker rule named were renamed or removed, so apps could not use them — among them the generated weather configurations such as `Admin.PlaceCity`, `LegendCode.fromId`, the tile transformers, and `AuthenticationError`. The AAR is about a quarter larger.
 
 ## 1.8.0
 *Nov 9, 2026*
