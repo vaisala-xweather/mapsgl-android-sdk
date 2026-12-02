@@ -12,8 +12,11 @@ import com.xweather.mapsgl.weather.ColorScales
 import com.xweather.mapsgl.weather.LayerCode
 import com.xweather.mapsgl.weather.LegendCode
 import com.xweather.mapsgl.weather.WeatherService
+import com.xweather.mapsgl.controls.DataInspectorReading
+import com.xweather.mapsgl.controls.inspector.InspectorContent
+import com.xweather.mapsgl.controls.inspector.InspectorSwatch
+import com.xweather.mapsgl.map.MeasurementUnits
 import com.xweather.mapsgl.weather.common.Presentation
-import com.xweather.mapsgl.weather.common.Units
 import java.util.Calendar
 import java.util.Date
 import java.util.TimeZone
@@ -126,14 +129,13 @@ class TimeSeriesOperationsActivity : CustomizationDemoActivity() {
                 // A total, not a rate: the accumulation legend and inspector row.
                 val legend = LegendCode.ACCUM_PRECIP.getLegend()
                 config.legend = legend
-                config.presentation = Presentation(title = "Daily precipitation", fn = { features ->
-                    // The folded value is in the dataset's rate units (mm/s); times 3600 is a depth in mm.
-                    val value = ((features as? Map<*, *>)?.get("value") as? Number)?.toDouble()
-                    if (value == null) "" else {
-                        val mm = value * 3600
-                        "%.1f mm, %.2f in".format(mm, Units.mmToIn(mm))
-                    }
-                })
+                config.presentation = Presentation("Daily precipitation") { reading: DataInspectorReading ->
+                    // The total is in the dataset's units (mm/sec); format it as a depth in the
+                    // map's units, after the colorscale swatch.
+                    val value = reading.value ?: return@Presentation null
+                    val total = reading.format(value, "mm/sec", MeasurementUnits.MeasurementType.PRECIPITATION)
+                    InspectorContent.Inline(listOf(InspectorSwatch(), InspectorContent.Plain(total.text)))
+                }
                 controller.addWeatherLayer(config)
                 legend.id
             },
