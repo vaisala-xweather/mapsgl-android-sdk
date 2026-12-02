@@ -6,7 +6,6 @@ import com.example.mapsgldemo.customize.CustomizationDemoActivity
 import com.mapbox.maps.Style
 import com.xweather.mapsgl.map.mapbox.MapboxMapController
 import com.xweather.mapsgl.map.slots.BuiltinSlot
-import com.xweather.mapsgl.map.slots.LayerSlotOptions
 import com.xweather.mapsgl.types.Coordinate
 import com.xweather.mapsgl.weather.LayerCode
 
@@ -19,17 +18,11 @@ import com.xweather.mapsgl.weather.LayerCode
  * them by what they are. Two switches then move things around at runtime, without re-adding
  * anything.
  *
- * ### Slots are opt-in
+ * ### Slots are on by default
  *
- * A controller only stacks by slot when it is built with layer slot options, the counterpart of the
- * JS controller's `slots` option:
- *
- * ```kotlin
- * val controller = MapboxMapController(mapView, account, LayerSlotOptions())
- * ```
- *
- * This screen does it through [layerSlots]. The whole feature is also behind the
- * `MapsGLFeatures.layerSlots` switch.
+ * `MapboxMapController(mapView, account)` already stacks layers in the built-in slots. Pass
+ * `LayerSlotOptions` to the three-argument constructor when you want to change those bands. Set
+ * `MapsGLFeatures.layerSlots = false` before you build the controller to keep add-order stacking.
  *
  * ### Where each layer lands
  *
@@ -73,7 +66,6 @@ class LayerOrderingActivity : CustomizationDemoActivity() {
     override val cameraCenter = Coordinate(40.0, -85.5)
     override val cameraZoom = 3.0
 
-    override val layerSlots = LayerSlotOptions()
     override val mapStyleUri: String = Style.LIGHT
 
     private var radarId: String? = null

@@ -96,8 +96,10 @@ abstract class CustomizationDemoActivity : AppCompatActivity() {
     protected open val showTimelineBar: Boolean = true
 
     /**
-     * Layer ordering slot options for the controller, or `null` for a controller without slots.
-     * A demo that sets this is built with `MapboxMapController(mapView, account, layerSlots)`.
+     * Custom slot configuration, or `null` for the built-in slots.
+     *
+     * `MapboxMapController(mapView, account)` already enables the built-in slots. A demo that sets
+     * this is built with `MapboxMapController(mapView, account, layerSlots)`.
      */
     protected open val layerSlots: LayerSlotOptions? = null
 
