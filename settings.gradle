@@ -42,7 +42,7 @@ rootProject.name = "MapsGL v1.9.0"
 include ':app'
 
 // Optional. Set useLocalMapsglSdk=true and mapsglSdkDir to a mapsglmaps module to compile
-// against SDK source. Otherwise the app uses delivery/jitpack/mapsglmaps.aar.
+// against SDK source. Otherwise the app uses MapsGL 1.9.0 from JitPack.
 def useLocalMapsglSdk = providers.gradleProperty("useLocalMapsglSdk")
         .map { it.toBoolean() }
         .getOrElse(false)
