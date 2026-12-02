@@ -201,7 +201,7 @@ what changes between the two SDKs:
   the alerts layer, switched at runtime, and the data inspector confirming what survived it
   (**Documentation Examples → Filter weather alerts by category**)
 
-Documentation Examples also includes screens for the 1.9.0 features — [controlling layer ordering](https://www.xweather.com/docs/mapsgl-android-sdk/examples/layer-ordering), [adding a day/night overlay](https://www.xweather.com/docs/mapsgl-android-sdk/examples/day-night-overlay), and [comparing forecast model temperatures](https://www.xweather.com/docs/mapsgl-android-sdk/examples/forecast-model-layer) — and for adding custom GeoJSON, raster, and vector-tile layers, changing map units, changing the timeline range, and customizing alert polygon styles.
+Documentation Examples also includes screens for the 1.9.0 features — [controlling layer ordering](https://www.xweather.com/docs/mapsgl-android-sdk/examples/layer-ordering), [adding a day/night overlay](https://www.xweather.com/docs/mapsgl-android-sdk/examples/day-night-overlay), [comparing forecast model temperatures](https://www.xweather.com/docs/mapsgl-android-sdk/examples/forecast-model-layer), and [accumulating over the timeline](https://www.xweather.com/docs/mapsgl-android-sdk/examples/time-series-operations) — and for adding custom GeoJSON, raster, and vector-tile layers, changing map units, changing the timeline range, and customizing alert polygon styles.
 
 The launcher lists **All Map Layers**, **Sorted Map Layers**, **Documentation Examples**, **More Examples**, **Data-query layers**, **Local Weather**, and **Stencil masks**.
 
