@@ -13,7 +13,7 @@ android {
         minSdk 28
         targetSdk 36
         versionCode 1
-        versionName "v1.8.0"
+        versionName "v1.9.0"
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
     }
 
@@ -58,11 +58,21 @@ dependencies {
     implementation 'androidx.constraintlayout:constraintlayout:2.2.1'
     implementation 'com.google.android.gms:play-services-location:21.3.0'
     implementation "com.mapbox.maps:android-ndk27:11.15.3"
-    // useLocalMapsglSdk in gradle.properties. true = local mapsglmaps checkout, false = JitPack.
+    // useLocalMapsglSdk in gradle.properties. true = mapsglSdkDir source, false = the 1.9.0 AAR
+    // shipped in this repo. v1.9.0 is not a JitPack tag yet, so the demo does not depend on one.
     if (providers.gradleProperty("useLocalMapsglSdk").map { it.toBoolean() }.getOrElse(false)) {
         implementation project(':mapsglmaps')
     } else {
-        implementation 'com.github.vaisala-xweather:mapsgl-android-sdk:v1.8.0'
+        implementation files("$rootDir/delivery/jitpack/mapsglmaps.aar")
+        implementation 'org.jetbrains.kotlinx:kotlinx-coroutines-android:1.9.0'
+        implementation 'androidx.lifecycle:lifecycle-livedata-ktx:2.9.0'
+        implementation 'androidx.lifecycle:lifecycle-viewmodel-ktx:2.9.0'
+        implementation 'androidx.compose.ui:ui-graphics:1.9.1'
+        implementation 'androidx.compose.ui:ui-unit:1.9.1'
+        implementation 'androidx.compose.ui:ui-text:1.9.1'
+        implementation 'androidx.compose.foundation:foundation-layout:1.9.1'
+        implementation 'org.maplibre:earcut4j:3.0.0'
+        implementation 'androidx.core:core-ktx:1.17.0'
     }
 
     // The template ExampleUnitTest/ExampleInstrumentedTest shipped without these, so neither

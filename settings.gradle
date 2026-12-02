@@ -38,14 +38,20 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "MapsGL v1.8.0"
+rootProject.name = "MapsGL v1.9.0"
 include ':app'
 
+// Optional. Set useLocalMapsglSdk=true and mapsglSdkDir to a mapsglmaps module to compile
+// against SDK source. Otherwise the app uses delivery/jitpack/mapsglmaps.aar.
 def useLocalMapsglSdk = providers.gradleProperty("useLocalMapsglSdk")
         .map { it.toBoolean() }
         .getOrElse(false)
 if (useLocalMapsglSdk) {
+    def mapsglSdkDir = providers.gradleProperty("mapsglSdkDir").orNull
+    if (!mapsglSdkDir) {
+        throw new GradleException("useLocalMapsglSdk=true requires mapsglSdkDir in gradle.properties, pointing at a mapsglmaps checkout.")
+    }
     include ':mapsglmaps'
-    project(':mapsglmaps').projectDir = new File('C:/TestProjects/mapbox/250924-mapsgl-android-sdk/mapsglmaps')
+    project(':mapsglmaps').projectDir = new File(mapsglSdkDir)
 }
 
