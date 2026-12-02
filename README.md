@@ -59,7 +59,7 @@ In **strings.xml**:
 
 You are now set to run the demo application.
 
-The demo uses MapsGL 1.9.0 from JitPack (`com.github.vaisala-xweather:mapsgl-android-sdk:v1.9.0`), the same dependency your own app adds below. To build it against a MapsGL SDK source checkout instead, set `useLocalMapsglSdk=true` and `mapsglSdkDir` (the path to its `mapsglmaps` module) in `gradle.properties`.
+The demo uses MapsGL 1.9.0 from JitPack (`com.github.vaisala-xweather:mapsgl-android-sdk:v1.9.0`), the same dependency your own app adds below.
 
 ### To add the MapsGL SDK to your own application:
 
