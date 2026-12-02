@@ -136,6 +136,30 @@
             android:label="Adjust the draw range"
             android:parentActivityName=".MoreExamplesMenuActivity" />
         <activity
+            android:name=".docExamples.CitiesTextActivity"
+            android:configChanges="orientation|screenSize"
+            android:exported="false"
+            android:label="Cities text scaled by population"
+            android:parentActivityName=".DocsExamplesMenuActivity" />
+        <activity
+            android:name=".docExamples.ParticleDrawRangeActivity"
+            android:configChanges="orientation|screenSize"
+            android:exported="false"
+            android:label="Adjusting particle draw range in real time"
+            android:parentActivityName=".DocsExamplesMenuActivity" />
+        <activity
+            android:name=".docExamples.TemperaturePlacesQueryActivity"
+            android:configChanges="orientation|screenSize"
+            android:exported="false"
+            android:label="Temperature text labels using GeoJSON places"
+            android:parentActivityName=".DocsExamplesMenuActivity" />
+        <activity
+            android:name=".docExamples.WindSpeedGeoJsonQueryActivity"
+            android:configChanges="orientation|screenSize"
+            android:exported="false"
+            android:label="Wind speed text labels using custom GeoJSON"
+            android:parentActivityName=".DocsExamplesMenuActivity" />
+        <activity
             android:name=".docExamples.WindSpeedCategoriesActivity"
             android:configChanges="orientation|screenSize"
             android:exported="false"
@@ -164,12 +188,6 @@
             android:configChanges="orientation|screenSize"
             android:exported="false"
             android:label="Values at API places"
-            android:parentActivityName=".MoreExamplesMenuActivity" />
-        <activity
-            android:name=".moreExamples.ValuesAtOwnPointsActivity"
-            android:configChanges="orientation|screenSize"
-            android:exported="false"
-            android:label="Values at your own points"
             android:parentActivityName=".MoreExamplesMenuActivity" />
         <activity
             android:name=".moreExamples.LayerMaskingActivity"
@@ -273,46 +291,34 @@
             android:label="Custom earthquake shader"
             android:parentActivityName=".DocsExamplesMenuActivity" />
         <activity
+            android:name=".docExamples.FrostFreezeLayerActivity"
+            android:configChanges="orientation|screenSize"
+            android:exported="false"
+            android:label="Create a freeze layer"
+            android:parentActivityName=".DocsExamplesMenuActivity" />
+        <activity
             android:name=".docExamples.DayNightOverlayActivity"
             android:configChanges="orientation|screenSize"
             android:exported="false"
             android:label="Adding a day/night overlay"
             android:parentActivityName=".DocsExamplesMenuActivity" />
         <activity
-            android:name=".docExamples.LayerMaskingActivity"
+            android:name=".docExamples.ForecastModelCompareActivity"
             android:configChanges="orientation|screenSize"
             android:exported="false"
-            android:label="Adding a land mask to a raster layer"
+            android:label="Compare forecast model temperatures"
             android:parentActivityName=".DocsExamplesMenuActivity" />
         <activity
-            android:name=".docExamples.SetMapUnitsActivity"
+            android:name=".docExamples.TimeSeriesOperationsActivity"
             android:configChanges="orientation|screenSize"
             android:exported="false"
-            android:label="Setting map units"
+            android:label="Accumulate over the timeline"
             android:parentActivityName=".DocsExamplesMenuActivity" />
         <activity
-            android:name=".docExamples.WindParticlesDrawRangeActivity"
+            android:name=".docExamples.LayerOrderingActivity"
             android:configChanges="orientation|screenSize"
             android:exported="false"
-            android:label="Adjusting particle draw range in real time"
-            android:parentActivityName=".DocsExamplesMenuActivity" />
-        <activity
-            android:name=".docExamples.QueryLayerStaticGeoJsonActivity"
-            android:configChanges="orientation|screenSize"
-            android:exported="false"
-            android:label="Wind speed text labels using custom GeoJSON"
-            android:parentActivityName=".DocsExamplesMenuActivity" />
-        <activity
-            android:name=".docExamples.QueryLayerApiGeoJsonActivity"
-            android:configChanges="orientation|screenSize"
-            android:exported="false"
-            android:label="Temperature text labels using GeoJSON places"
-            android:parentActivityName=".DocsExamplesMenuActivity" />
-        <activity
-            android:name=".docExamples.FrostFreezeLayerActivity"
-            android:configChanges="orientation|screenSize"
-            android:exported="false"
-            android:label="Create a freeze layer"
+            android:label="Controlling layer ordering"
             android:parentActivityName=".DocsExamplesMenuActivity" />
         <activity
             android:name=".docExamples.FilterAlertsActivity"
