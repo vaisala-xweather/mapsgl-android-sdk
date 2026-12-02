@@ -51,14 +51,11 @@ If you don't have a Mapbox account, you can create one for free at [www.mapbox.c
 
 Once you have your Mapbox Maps API account and Xweather client id / client secret:
 
-In **local.properties** in the project root (created by Android Studio and ignored by git, so your keys stay out of source control):
+In **strings.xml**:
 
-    MAPBOX_DOWNLOADS_TOKEN=your_mapbox_secret_downloads_token
-    mapbox.accessToken=your_mapbox_public_access_token
-    xweather.clientId=your_xweather_client_id
-    xweather.clientSecret=your_xweather_client_secret
-
-The app's `build.gradle` turns these into the `mapbox_access_token`, `xweather_client_id` and `xweather_client_secret` string resources. `MAPBOX_DOWNLOADS_TOKEN` can live in `~/.gradle/gradle.properties` instead.
+    <string name="mapbox_access_token">your_mapbox_access_token_here</string>
+    <string name="xweather_client_id">your_xweather_client_id_here</string>
+    <string name="xweather_client_secret">your_xweather_client_secret_here</string>
 
 You are now set to run the demo application.
 
@@ -66,7 +63,7 @@ The demo uses MapsGL 1.9.0 from JitPack (`com.github.vaisala-xweather:mapsgl-and
 
 ### To add the MapsGL SDK to your own application:
 
-Provide the `mapbox_access_token`, `xweather_client_id` and `xweather_client_secret` string resources, as the demo does. In addition:
+Add the string resources above to your strings.xml. In addition:
 
 In **settings.gradle**:
 

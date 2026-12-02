@@ -188,10 +188,6 @@
 * `Expression.time` is deprecated. Use `Expression.mapTime`.
 * `TileRequestOptions.params` is deprecated. It was never read; set `params` on the source descriptor instead.
 
-### 📱 Demo App
-
-* Mapbox and Xweather keys now go in `local.properties` instead of `strings.xml`, so they stay out of source control. See the README.
-
 ## 1.7.1
 *Oct 9, 2026*
 
