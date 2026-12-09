@@ -2,7 +2,10 @@ package com.example.mapsgldemo
 
 import android.app.Activity
 import com.example.mapsgldemo.maplayers.MapLayersActivity
+import com.example.mapsgldemo.moreExamples.DryThunderstormOutlookActivity
 import com.example.mapsgldemo.moreExamples.LegendAndInspectorActivity
+import com.example.mapsgldemo.moreExamples.Release191LayersActivity
+import com.example.mapsgldemo.moreExamples.SevereProbabilityOutlooksActivity
 import com.example.mapsgldemo.moreExamples.ValuesAtPlacesActivity
 
 /** One row in [MoreExamplesMenuActivity]: what the example is called, what it shows, and where it is. */
@@ -22,8 +25,8 @@ class ExampleCategory(
  * Every example in [MoreExamplesMenuActivity], in the same groups and order as
  * [DocsExamplesCatalog] and https://www.xweather.com/docs/mapsgl/examples.
  *
- * The weather-layer explorer and the legend control are Android screens with no card on that page,
- * so they sit in Explore and in Legends.
+ * The weather-layer explorer, the 1.9.1 examples and the legend control are Android screens with no
+ * card on that page, so they sit in Explore, New in 1.9.1 and Legends.
  */
 object MoreExamplesCatalog {
 
@@ -36,6 +39,28 @@ object MoreExamplesCatalog {
                         "Weather layer explorer",
                         "Browse every weather layer, with timeline playback, legends, and data inspection.",
                         MapLayersActivity::class.java,
+                    ),
+                ),
+            ),
+        )
+        add(
+            ExampleCategory(
+                "New in 1.9.1",
+                listOf(
+                    Example(
+                        "Severe weather probabilities",
+                        "SPC's tornado, hail, wind and any-severe probability outlooks, with outlines.",
+                        SevereProbabilityOutlooksActivity::class.java,
+                    ),
+                    Example(
+                        "Dry thunderstorm outlook",
+                        "SPC's isolated and scattered dry thunderstorm areas, beside the fire weather outlook.",
+                        DryThunderstormOutlookActivity::class.java,
+                    ),
+                    Example(
+                        "All 1.9.1 outlooks",
+                        "Every SPC outlook layer 1.9.1 adds or changes, on one map.",
+                        Release191LayersActivity::class.java,
                     ),
                 ),
             ),

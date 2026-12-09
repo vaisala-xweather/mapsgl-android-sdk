@@ -68,6 +68,9 @@ abstract class CustomizationDemoActivity : AppCompatActivity() {
     /** Hours of timeline history. Vector products carry far less history than raster ones. */
     protected open val timelineHoursBack: Long = 6
 
+    /** Hours of timeline ahead of now, for forecast products such as the SPC outlooks. */
+    protected open val timelineHoursAhead: Long = 0
+
     /**
      * Set `true` to attach the SDK's data inspector, so tapping the map reads the value or the
      * feature under the finger.
@@ -203,7 +206,7 @@ abstract class CustomizationDemoActivity : AppCompatActivity() {
                     endDelay = 1.0
                     repeat = true
                     setStartDateUsingOffset(-3600L * 1000L * timelineHoursBack)
-                    setEndDateUsingOffset(0)
+                    setEndDateUsingOffset(3600L * 1000L * timelineHoursAhead)
                 }
 
                 binding.timelineView.timelineControls.setupButtonListeners(

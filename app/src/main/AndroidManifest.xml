@@ -178,6 +178,24 @@
             android:label="Preload animation data"
             android:parentActivityName=".MoreExamplesMenuActivity" />
         <activity
+            android:name=".moreExamples.Release191LayersActivity"
+            android:configChanges="orientation|screenSize"
+            android:exported="false"
+            android:label="All 1.9.1 outlooks"
+            android:parentActivityName=".MoreExamplesMenuActivity" />
+        <activity
+            android:name=".moreExamples.SevereProbabilityOutlooksActivity"
+            android:configChanges="orientation|screenSize"
+            android:exported="false"
+            android:label="Severe weather probabilities"
+            android:parentActivityName=".MoreExamplesMenuActivity" />
+        <activity
+            android:name=".moreExamples.DryThunderstormOutlookActivity"
+            android:configChanges="orientation|screenSize"
+            android:exported="false"
+            android:label="Dry thunderstorm outlook"
+            android:parentActivityName=".MoreExamplesMenuActivity" />
+        <activity
             android:name=".moreExamples.LegendAndInspectorActivity"
             android:configChanges="orientation|screenSize"
             android:exported="false"
