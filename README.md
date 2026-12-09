@@ -9,7 +9,25 @@ The Xweather MapsGL SDK for Android allows a developer to quickly and easily add
 - High-performance layer rendering with OpenGL ES
 - Customizable presentation and styling of weather and geospatial information client-side
 
-## What's new in 1.9.0
+## What's new in 1.9.1
+
+- **Severe weather probability outlooks** — the Storm Prediction Center's tornado, hail, wind and
+  any-severe probability outlooks, each with an outline variant and its own legend.
+- **Dry thunderstorm outlook** — `LayerCode.FIRES_DRY_THUNDERSTORM`, SPC's isolated and scattered dry
+  thunderstorm areas.
+- **Vector layers from the MapsGL API** — alerts, storm cells, storm reports, lightning, fire
+  observations and the convective and fire outlooks. The outlooks start at the current SPC issuance,
+  so run the timeline from now forward to see them.
+
+```kotlin
+controller.addWeatherLayer(LayerCode.CONVECTIVE_TORNADO)
+controller.addWeatherLayer(LayerCode.CONVECTIVE_TORNADO_OUTLINE)
+```
+
+Try them in the demo under **More Examples → New in 1.9.1**. See [changelog.md](changelog.md) for
+everything in this release.
+
+### Highlights from 1.9.0
 
 | | |
 |:---:|:---:|
@@ -17,8 +35,6 @@ The Xweather MapsGL SDK for Android allows a developer to quickly and easily add
 | **Forecast model layers** — `LayerCode.HRDPS_TEMPERATURES` and other models, added like any layer | **Richer data inspector** — one unit, a colour swatch, and badges and cues per reading |
 | ![48-hour precipitation total over the southwestern United States, with the data inspector reading Accumulated Precip 0.81 in](docs/images/release-1.9.0-accumulation.jpg) | ![The night side of the Earth shaded in four twilight bands over Europe, Africa and Asia](docs/images/release-1.9.0-day-night-overlay.jpg) |
 | **Accumulation and min/max layers** — `LayerCode.PRECIP_ACCUM`, `LayerCode.TEMPERATURES_MAX` and more | **Day/night overlay** — `addDayNightOverlay(opacity)` follows the timeline |
-
-See [changelog.md](changelog.md) for everything in this release.
 
 ## Getting Started
 

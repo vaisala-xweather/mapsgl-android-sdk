@@ -1,5 +1,23 @@
 # Changelog
 
+## 1.9.1
+*Dec 9, 2026*
+
+### ✨ Features
+
+* Add the Storm Prediction Center's probability outlooks: `convective-tornado`, `convective-hail`, `convective-wind` and `convective-severe`, each with an `-outline` variant and its own legend.
+
+    ```kotlin
+    controller.addWeatherLayer(LayerCode.CONVECTIVE_TORNADO)
+    ```
+
+* Add `LayerCode.FIRES_DRY_THUNDERSTORM`, SPC's isolated and scattered dry thunderstorm areas.
+* Load alerts, storm cells, storm reports, lightning, fire observations and the convective and fire outlooks from the MapsGL API. The outlooks now start at the current SPC issuance, so run the timeline from now forward to show them.
+
+### 🐞 Bug Fixes
+
+* Fix memory use and the alerts legend during alerts playback.
+
 ## 1.9.0
 *Dec 2, 2026*
 
