@@ -12,6 +12,7 @@ import com.example.mapsgldemo.R
 import com.example.mapsgldemo.StencilMaskMenuActivity
 import com.example.mapsgldemo.databinding.ActivityPortugalSatelliteMaskBinding
 import com.example.mapsgldemo.helpers.StencilMaskDemos
+import com.example.mapsgldemo.helpers.loadFlatStyle
 import com.mapbox.common.Cancelable
 import com.mapbox.geojson.FeatureCollection
 import com.mapbox.maps.MapView
@@ -55,6 +56,8 @@ class Demo1PortugalSatelliteMaskActivity : AppCompatActivity() {
         )
 
         mapView = binding.portugalSatelliteMapView
+        // Mercator is built into the style and loaded before MapView.onStart, so the map never draws as a globe.
+        mapView.loadFlatStyle()
 
         val xweatherAccount = XweatherAccount(
             getString(R.string.xweather_client_id),

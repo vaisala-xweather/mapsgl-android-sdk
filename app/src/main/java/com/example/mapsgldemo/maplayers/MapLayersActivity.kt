@@ -27,6 +27,7 @@ import com.example.mapsgldemo.databinding.ActivityMapLayersBinding
 import com.example.mapsgldemo.helpers.MapSettings
 import com.example.mapsgldemo.helpers.StencilMaskDemos
 import com.example.mapsgldemo.helpers.TimelineTextFormatter
+import com.example.mapsgldemo.helpers.loadFlatStyle
 import com.example.mapsgldemo.helpers.returnToMenu
 import com.example.mapsgldemo.stencil.HighwaysConusMaskTemperatureActivity
 import com.mapbox.common.Cancelable
@@ -34,6 +35,7 @@ import com.mapbox.geojson.Point
 import com.mapbox.maps.MapLoadedCallback
 import com.mapbox.maps.MapView
 import com.mapbox.maps.MapboxMap
+import com.mapbox.maps.Style
 import com.mapbox.maps.plugin.gestures.OnMapClickListener
 import com.mapbox.maps.plugin.gestures.gestures
 import com.xweather.mapsgl.anim.AnimationEvent
@@ -224,6 +226,8 @@ open class MapLayersActivity : AppCompatActivity(), OnMapClickListener {
             binding.testButton4.visibility = View.GONE
         }
         mapView = binding.mapView
+        // Mercator is built into the style and loaded before MapView.onStart, so the map never draws as a globe.
+        mapView.loadFlatStyle(Style.DARK)
 
 
         // Inflate the custom view

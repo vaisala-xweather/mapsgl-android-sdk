@@ -7,7 +7,6 @@ import com.mapbox.maps.Style
 import com.mapbox.maps.extension.style.layers.generated.lineLayer
 import com.mapbox.maps.extension.style.layers.properties.generated.ProjectionName
 import com.mapbox.maps.extension.style.projection.generated.projection
-import com.mapbox.maps.extension.style.projection.generated.setProjection
 import com.mapbox.maps.extension.style.sources.generated.geoJsonSource
 import com.mapbox.maps.extension.style.style
 import com.mapbox.maps.plugin.attribution.attribution
@@ -35,10 +34,10 @@ class MapSettings {
     ) {
         val mapboxMap = controller.mapboxMap
         val mapView = controller.mapView
-        mapboxMap?.setProjection(projection(ProjectionName.MERCATOR))
 
         mapView.mapboxMap.loadStyle(
             style(Style.DARK) {
+                +projection(ProjectionName.MERCATOR)
                 +geoJsonSource("continent-source") {
                     data("https://raw.githubusercontent.com/datasets/geo-boundaries-world-110m/master/countries.geojson") // Use url() for consistency if it's a URL
                 }
@@ -83,6 +82,7 @@ class MapSettings {
 
         mapView.mapboxMap.loadStyle(
             style(styleString) {
+                +projection(ProjectionName.MERCATOR)
                 +geoJsonSource("continent-source") {
                     data("https://raw.githubusercontent.com/datasets/geo-boundaries-world-110m/master/countries.geojson") // Use url() for consistency if it's a URL
                 }

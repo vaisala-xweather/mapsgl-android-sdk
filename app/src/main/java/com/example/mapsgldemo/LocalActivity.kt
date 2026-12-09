@@ -23,12 +23,14 @@ import com.example.mapsgldemo.LocalActivity.Companion.FALLBACK_PIN_LON
 import com.example.mapsgldemo.databinding.ActivityLocalMapBinding
 import com.example.mapsgldemo.helpers.MapSettings
 import com.example.mapsgldemo.helpers.TimelineTextFormatter
+import com.example.mapsgldemo.helpers.loadFlatStyle
 import com.google.android.gms.location.LocationServices
 import com.mapbox.common.Cancelable
 import com.mapbox.geojson.Point
 import com.mapbox.maps.MapIdleCallback
 import com.mapbox.maps.MapView
 import com.mapbox.maps.MapboxMap
+import com.mapbox.maps.Style
 import com.mapbox.maps.extension.style.layers.properties.generated.ProjectionName
 import com.mapbox.maps.extension.style.projection.generated.projection
 import com.mapbox.maps.extension.style.projection.generated.setProjection
@@ -161,6 +163,8 @@ class LocalActivity : AppCompatActivity() {
         binding.timelineView.localWeatherTimelineNextDayButton.visibility = View.VISIBLE
 
         mapView = binding.localMapView
+        // Mercator is built into the style and loaded before MapView.onStart, so the map never draws as a globe.
+        mapView.loadFlatStyle(Style.DARK)
         binding.timelineView.timelineControls.installDismissSettingsOnMapTap(
             mapView,
             binding.timelineView,
