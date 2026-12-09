@@ -19,6 +19,7 @@ import com.example.mapsgldemo.R
 import com.example.mapsgldemo.StencilMaskMenuActivity
 import com.example.mapsgldemo.databinding.ActivityHighwaysConusMaskTemperatureBinding
 import com.example.mapsgldemo.helpers.StencilMaskDemos
+import com.example.mapsgldemo.helpers.loadFlatStyle
 import com.mapbox.common.Cancelable
 import com.mapbox.maps.MapView
 import com.mapbox.maps.MapboxMap
@@ -87,6 +88,8 @@ class HighwaysConusMaskTemperatureActivity : AppCompatActivity() {
         )
 
         mapView = binding.highwaysConusMapView
+        // Mercator is built into the style and loaded before MapView.onStart, so the map never draws as a globe.
+        mapView.loadFlatStyle()
 
         val xweatherAccount = XweatherAccount(
             getString(R.string.xweather_client_id),

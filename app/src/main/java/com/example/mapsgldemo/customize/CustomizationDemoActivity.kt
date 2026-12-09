@@ -32,6 +32,7 @@ import com.example.mapsgldemo.helpers.returnToMenu
 import com.mapbox.common.Cancelable
 import com.mapbox.maps.MapView
 import com.mapbox.maps.MapboxMap
+import com.mapbox.maps.Style
 import com.xweather.mapsgl.anim.AnimationEvent
 import com.xweather.mapsgl.anim.AnimationState
 import com.xweather.mapsgl.config.weather.account.XweatherAccount
@@ -170,7 +171,7 @@ abstract class CustomizationDemoActivity : AppCompatActivity() {
         // Load the basemap with Mercator baked into the style, before MapView's own onStart would
         // load the default (globe) style. Setting the projection once the map is loaded is too
         // late: the map paints as a globe and then visibly snaps flat.
-        mapView.loadFlatStyle()
+        mapView.loadFlatStyle(mapStyleUri ?: Style.STANDARD)
 
         binding.customizationCaption.text = caption
 
@@ -195,7 +196,6 @@ abstract class CustomizationDemoActivity : AppCompatActivity() {
                 controller = layerSlots?.let { MapboxMapController(mapView, account, it) }
                     ?: MapboxMapController(mapView, account)
                 mapboxMap = controller.mapboxMap
-                mapStyleUri?.let { mapboxMap?.loadStyle(it) }
 
                 controller.setCenter(cameraCenter)
                 controller.setZoom(cameraZoom)

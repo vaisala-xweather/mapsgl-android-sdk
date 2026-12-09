@@ -16,6 +16,7 @@ import com.example.mapsgldemo.ShowcaseMenuActivity
 import com.example.mapsgldemo.StencilMaskMenuActivity
 import com.example.mapsgldemo.databinding.ActivityDemo2LandMaskTemperatureBinding
 import com.example.mapsgldemo.helpers.TimelineTextFormatter
+import com.example.mapsgldemo.helpers.loadFlatStyle
 import com.mapbox.maps.MapView
 import com.xweather.mapsgl.anim.AnimationEvent
 import com.xweather.mapsgl.anim.AnimationState
@@ -54,6 +55,8 @@ class Demo2LandMaskTemperatureActivity : AppCompatActivity() {
         )
 
         mapView = binding.demo2LandMaskTemperatureMapView
+        // Mercator is built into the style and loaded before MapView.onStart, so the map never draws as a globe.
+        mapView.loadFlatStyle()
         setupTimelineChrome()
 
         val xweatherAccount = XweatherAccount(

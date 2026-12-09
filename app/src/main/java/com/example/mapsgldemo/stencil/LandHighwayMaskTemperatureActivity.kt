@@ -15,6 +15,7 @@ import com.example.mapsgldemo.StencilMaskMenuActivity
 import com.example.mapsgldemo.databinding.ActivityLandHighwayMaskTemperatureBinding
 import com.example.mapsgldemo.helpers.StencilMaskDemos
 import com.example.mapsgldemo.helpers.TimelineTextFormatter
+import com.example.mapsgldemo.helpers.loadFlatStyle
 import com.mapbox.common.Cancelable
 import com.mapbox.maps.MapView
 import com.mapbox.maps.MapboxMap
@@ -55,6 +56,8 @@ class LandHighwayMaskTemperatureActivity : AppCompatActivity() {
         )
 
         mapView = binding.landHighwayMaskTemperatureMapView
+        // Mercator is built into the style and loaded before MapView.onStart, so the map never draws as a globe.
+        mapView.loadFlatStyle()
 
         setupTimelineChrome()
 
