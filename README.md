@@ -59,7 +59,7 @@ In **strings.xml**:
 
 You are now set to run the demo application.
 
-The demo uses MapsGL 1.9.0 from JitPack (`com.github.vaisala-xweather:mapsgl-android-sdk:v1.9.0`), the same dependency your own app adds below.
+The demo uses MapsGL 1.9.1 from JitPack (`com.github.vaisala-xweather:mapsgl-android-sdk:v1.9.1`), the same dependency your own app adds below.
 
 ### To add the MapsGL SDK to your own application:
 
@@ -104,7 +104,7 @@ In **AndroidManifest.xml**:
 In the app-level **build.gradle**:
 
     dependencies {
-        implementation "com.github.vaisala-xweather:mapsgl-android-sdk:v1.9.0"
+        implementation "com.github.vaisala-xweather:mapsgl-android-sdk:v1.9.1"
     }
 
 JitPack serves a version once its release tag is published. To use the AAR file directly instead, see [Using the AAR directly](delivery/jitpack/README.md#using-the-aar-directly).
@@ -202,6 +202,8 @@ what changes between the two SDKs:
   (**Documentation Examples → Filter weather alerts by category**)
 
 Documentation Examples also includes screens for the 1.9.0 features — [controlling layer ordering](https://www.xweather.com/docs/mapsgl-android-sdk/examples/layer-ordering), [adding a day/night overlay](https://www.xweather.com/docs/mapsgl-android-sdk/examples/day-night-overlay), [comparing forecast model temperatures](https://www.xweather.com/docs/mapsgl-android-sdk/examples/forecast-model-layer), and [accumulating over the timeline](https://www.xweather.com/docs/mapsgl-android-sdk/examples/time-series-operations) — and for adding custom GeoJSON, raster, and vector-tile layers, changing map units, changing the timeline range, and customizing alert polygon styles.
+
+**More Examples → New in 1.9.1** shows the Storm Prediction Center outlooks 1.9.1 adds: the tornado, hail, wind and any-severe probability outlooks, the dry thunderstorm outlook, and every 1.9.1 outlook on one map.
 
 The launcher lists **All Map Layers**, **Sorted Map Layers**, **Documentation Examples**, **More Examples**, **Data-query layers**, **Local Weather**, and **Stencil masks**.
 
